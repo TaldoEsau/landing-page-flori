@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+/*
+  Fallbacks das variáveis de marca. O layout sobrescreve estas com a paleta do
+  conteúdo (lib/theme.ts → FR-003). Definir aqui garante render mesmo sem JS.
+*/
+:root {
+  --brand-primary: #4c6a4f;
+  --brand-secondary: #2f4534;
+  --brand-accent: #b56b6b;
+  --brand-on-primary: #ffffff;
+  --brand-ink: #26241f;
+  --brand-surface: #f7f3ec;
+}
+
+/* Mapeia tokens de marca para utilitários Tailwind (bg-brand, text-ink, ...). */
+@theme inline {
+  --color-brand: var(--brand-primary);
+  --color-brand-secondary: var(--brand-secondary);
+  --color-brand-accent: var(--brand-accent);
+  --color-on-brand: var(--brand-on-primary);
+  --color-ink: var(--brand-ink);
+  --color-surface: var(--brand-surface);
+
+  --font-display: var(--font-display), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem; /* compensa a navbar fixa ao usar âncoras */
+}
+
+body {
+  background-color: var(--brand-surface);
+  color: var(--brand-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+/* Respeita a preferência por menos movimento (FR-022/SC-008). */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Foco visível e acessível em toda a navegação por teclado (FR-025). */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--brand-accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Link "pular para o conteúdo". */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--brand-primary);
+  color: var(--brand-on-primary);
+  padding: 0.75rem 1rem;
+  border-radius: 0 0 0.5rem 0;
+}
+.skip-link:focus {
+  left: 0;
+}
